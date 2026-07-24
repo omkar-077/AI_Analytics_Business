@@ -1,0 +1,66 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 240 20% 4%;
+    --foreground: 210 40% 98%;
+    --card: 240 20% 8%;
+    --card-foreground: 210 40% 98%;
+    --primary: 263 70% 58%;
+    --primary-foreground: 210 40% 98%;
+    --secondary: 240 15% 14%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 240 15% 14%;
+    --muted-foreground: 215 20% 65%;
+    --accent: 217 91% 60%;
+    --accent-foreground: 210 40% 98%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 240 15% 18%;
+    --input: 240 15% 18%;
+    --ring: 263 70% 58%;
+    --radius: 0.75rem;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+}
+
+@layer utilities {
+  .glass {
+    @apply bg-white/5 backdrop-blur-xl border border-white/10 shadow-xl;
+  }
+
+  .glass-card {
+    @apply glass rounded-2xl p-6;
+  }
+
+  .gradient-text {
+    @apply bg-gradient-to-r from-violet-400 to-blue-400 bg-clip-text text-transparent;
+  }
+
+  .gradient-border {
+    position: relative;
+    background: linear-gradient(135deg, rgba(124, 58, 237, 0.2), rgba(59, 130, 246, 0.2));
+    border: 1px solid rgba(139, 92, 246, 0.3);
+  }
+}
+
+/* Animated background mesh */
+.bg-mesh {
+  background-color: hsl(240 20% 4%);
+  background-image:
+    radial-gradient(at 40% 20%, hsla(263, 70%, 30%, 0.3) 0px, transparent 50%),
+    radial-gradient(at 80% 0%, hsla(217, 91%, 40%, 0.2) 0px, transparent 50%),
+    radial-gradient(at 0% 50%, hsla(263, 70%, 20%, 0.2) 0px, transparent 50%),
+    radial-gradient(at 80% 50%, hsla(217, 91%, 30%, 0.15) 0px, transparent 50%),
+    radial-gradient(at 0% 100%, hsla(263, 70%, 25%, 0.2) 0px, transparent 50%);
+}
